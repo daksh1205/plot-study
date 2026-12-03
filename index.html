@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore building capacity and concept massing for Bangkok’s Y.7-21 planning subzone.">
+    <meta name="theme-color" content="#f6f7f3">
+    <title>Plot Study · Bangkok feasibility</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◩</span> Plot Study</div>
+      <div class="crumb">Bangkok <span>/</span> Bang Chak</div>
+      <a href="#method" class="header-link">Sources &amp; assumptions</a>
+    </header>
+    <main class="workspace">
+      <aside class="inputs" aria-label="Site inputs">
+        <div class="site-label"><span class="site-dot"></span> BANG CHAK · Y.7-21</div>
+        <h1>What fits<br>on this plot?</h1>
+        <p class="lede">Test a development concept against zoning and building controls in Bang Chak.</p>
+        <section class="section plot-input">
+          <div class="section-heading"><h2>Parcel</h2><button id="reset" class="text-button">Reset demo</button></div>
+          <div class="parcel-row"><span id="parcel-name">Sukhumvit Soi 97 study</span><strong id="parcel-size">—</strong></div>
+          <div class="button-row">
+            <button id="draw" class="button">Draw parcel</button><button id="edit" class="button">Edit corners</button>
+          </div>
+          <p id="draw-help" class="support" hidden></p>
+          <div id="draw-actions" class="button-row" hidden>
+            <button id="undo" class="button">Undo</button><button id="finish" class="button primary">Finish parcel</button>
+            <button id="cancel" class="text-button">Cancel</button>
+          </div>
+          <p class="support" id="parcel-note">Illustrative boundary on a real site.</p>
+        </section>
+        <section class="section">
+          <div class="section-heading"><h2>Street frontage</h2></div>
+          <div class="frontage-row"><span id="road-name">Sukhumvit Soi 97</span><button class="text-button" id="pick-road">Choose road</button></div>
+          <label for="edge">Frontage edge</label>
+          <select id="edge"></select>
+          <label for="road-width">Public right-of-way width</label>
+          <div class="number-field"><input id="road-width" type="number" min="2" max="79" step="0.1" value="8" inputmode="decimal"><span>m</span></div>
+          <p id="road-note" class="support">8 m is a study assumption. Confirm against a survey or road record.</p>
+        </section>
+        <section class="section">
+          <div class="section-heading"><h2>Building type</h2></div>
+          <label class="visually-hidden" for="program">Building type</label>
+          <select id="program"><option value="condo">Condominium</option><option value="office">Office</option></select>
+          <p class="support">Single building, single public frontage, ordinary-building profile.</p>
+        </section>
+        <details class="section method" id="method">
+          <summary>Sources &amp; assumptions</summary>
+          <ul>
+            <li><a href="https://webportal.bangkok.go.th/public/user_files_editor/75/basic_info/Laws/03_Yota/MinReg_Pungmueng_2556.pdf#page=28" target="_blank" rel="noopener">Bangkok Comprehensive Plan B.E. 2556 · §14</a></li>
+            <li><a href="https://new-migrate.data.go.th/en/dataset/lup_polygon" target="_blank" rel="noopener">BMA land-use polygons · Y.7-21</a></li>
+            <li><a href="https://webportal.bangkok.go.th/upload/user/00000075/about_us/O6/Tedsakij/Legis_BKK_Building_2544.pdf" target="_blank" rel="noopener">Bangkok Building Control Ordinance B.E. 2544 · §§49–55</a></li>
+            <li><a href="https://www.padad.go.th/getimage/documents_file/documents_file_553_2024_9_6_781026.pdf" target="_blank" rel="noopener">Ministerial Regulation 55 · §§41, 44, 50</a></li>
+            <li><a href="https://www.ocs.go.th/searchlaw/law-index/item/13926" target="_blank" rel="noopener">Ministerial Regulation 33 · high-rise threshold</a></li>
+            <li><a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps · building and road data</a></li>
+          </ul>
+          <p>At feasibility stage, verify cadastral boundaries, public-road status and width, local overlays, and applicable amendments. The study assumes a straight frontage aligned with the parcel edge, a clear site, and flat ground.</p>
+          <p>The model screens ordinary buildings below 23 m and excludes large-building classes. It uses the 6% open-space baseline, assumes windows on all elevations, and applies the standard frontage setback even where a small residential exception may be available. Transit, public-space and other incentives need separate review.</p>
+          <p>Designs reserve half the uncovered area for permeable planting. Parking, access, fire, environmental review and construction details are outside this massing study.</p>
+        </details>
+      </aside>
+      <section class="visual" aria-label="Site model">
+        <div id="map" aria-label="Interactive Bang Chak map"></div>
+        <div class="map-top">
+          <span class="map-chip"><span aria-hidden="true">◈</span> Site model</span>
+          <div class="view-toggle" role="group" aria-label="Map view">
+            <button id="view-2d" aria-pressed="false">2D</button><button id="view-3d" aria-pressed="true">3D</button>
+          </div>
+        </div>
+        <div id="map-instruction" class="map-instruction" role="status" hidden></div>
+        <div id="map-error" class="map-instruction" role="status" hidden></div>
+        <div class="map-bottom">
+          <div class="legend"><span><i class="legend-parcel"></i> Parcel</span><span><i class="legend-mass"></i> <span id="legend-mass">Buildable envelope</span></span><span id="legend-planting" hidden><i class="legend-planting"></i> Planting reserve</span><span><i class="legend-context"></i> Mapped buildings</span></div>
+          <button id="focus" class="map-chip">Center parcel</button>
+        </div>
+      </section>
+      <aside class="results" aria-label="Feasibility results">
+        <div class="result-head"><div class="site-label">FEASIBILITY STUDY</div><h2>Development capacity</h2></div>
+        <p class="status" id="result-status" role="status">Loading official study boundary…</p>
+        <div id="metrics" class="metrics"></div>
+        <div id="descriptors" class="descriptors"></div>
+        <div class="section-heading result-heading"><h3>Concept options</h3></div>
+        <div id="concept-tabs" class="concept-tabs" role="group" aria-label="Map massing">
+          <button type="button" data-view="envelope" aria-pressed="true">Envelope</button>
+        </div>
+        <div id="concept-details"></div>
+      </aside>
+    </main>
+  </body>
+</html>
